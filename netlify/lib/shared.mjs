@@ -87,6 +87,7 @@ export const fromAirtable = (r) => ({
   status: r.fields["Status"] || "In Fulfillment",
   tracking: r.fields["Tracking"] || "",
   assignedTo: normUser(r.fields["Assigned To"]),
+  hitBy: String(r.fields["Hit By"] || "").trim(),
   created: r.createdTime,
 });
 
@@ -100,6 +101,7 @@ const toFields = (h) => {
   if (h.status !== undefined) f["Status"] = h.status;
   if (h.tracking !== undefined) f["Tracking"] = String(h.tracking || "").trim();
   if (h.assignedTo !== undefined) f["Assigned To"] = normUser(h.assignedTo);
+  if (h.hitBy !== undefined) f["Hit By"] = String(h.hitBy || "").trim() || null;
   return f;
 };
 
