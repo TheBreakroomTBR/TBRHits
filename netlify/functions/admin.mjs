@@ -34,6 +34,7 @@ async function applyUpdates(cache, updates) {
       if (!u) return r;
       const { id, ...fields } = u;
       if (fields.assignedTo !== undefined) fields.assignedTo = normUser(fields.assignedTo);
+      if (fields.hitBy !== undefined) fields.hitBy = String(fields.hitBy || "").trim();
       return { ...r, ...fields };
     });
   }
@@ -121,6 +122,7 @@ export default async (req) => {
           breakNo: r.breakNo ?? "",
           status: STATUSES.includes(r.status) ? r.status : "In Fulfillment",
           tracking: r.tracking || "",
+          hitBy: String(r.hitBy || "").trim(),
         }))
         .filter((r) => r.username && r.team);
       const auto = await autoAssignSet();
