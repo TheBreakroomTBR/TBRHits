@@ -20,7 +20,7 @@ const byNewest = (a, b) => (b.date || "").localeCompare(a.date || "") || (b.brea
 // Public board: no tracking, no account links.
 function boardRows(cache) {
   return [...cache.active, ...cache.archive]
-    .map(({ id, username, team, helmet, date, breakNo, status, hitBy }) => ({ id, username, team, helmet, date, breakNo, status, hitBy: hitBy || "" }))
+    .map(({ id, username, team, helmet, date, breakNo, status, hitBy, created }) => ({ id, username, team, helmet, date, breakNo, status, hitBy: hitBy || "", created: created || null }))
     .sort(byNewest);
 }
 
